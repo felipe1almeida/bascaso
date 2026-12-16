@@ -2,7 +2,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 
-const model = 'opencode-go/minimax-m3.1-flash';
+const model = 'opencode-go/deepseek-v4.1-flash';
 const server = http.createServer((req, res) => {
   const send = (status, data) => { res.writeHead(status, {'Content-Type':'application/json'}); res.end(JSON.stringify(data)); };
   if (req.url === '/api/v1/models/load') return send(200, {status:'loaded'});
