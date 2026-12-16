@@ -264,7 +264,7 @@ function setupAutoUpdater(): void {
   // "up to date" and the defect stays invisible – but on the first higher version
   // published over there, every Bascaso install would download and install upstream's
   // app over itself. A silent product substitution, not a missing update.
-  const feedURL = `https://update.electronjs.org/kanyacine/bascaso/${process.platform}-${process.arch}/${app.getVersion()}`;
+  const feedURL = `https://update.electronjs.org/felipe1almeida/bascaso/${process.platform}-${process.arch}/${app.getVersion()}`;
   updater.setFeedURL({ url: feedURL });
 
   updater.on("error", (err) => {
