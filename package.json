@@ -20,7 +20,9 @@
     "electron:compile": "tsc -p electron/tsconfig.json",
     "electron:prepare": "bash ./scripts/prepare-electron.sh",
     "electron:dev": "npm rebuild better-sqlite3 && npm run electron:compile && electron .",
-    "electron:make:dmg": "npm run electron:compile && next build && npm run electron:prepare && electron-forge make --targets=@electron-forge/maker-dmg"
+    "electron:make:dmg": "npm run electron:compile && next build && npm run electron:prepare && electron-forge make --targets=@electron-forge/maker-dmg",
+    "electron:prepare:windows": "node scripts/prepare-electron-windows.mjs",
+    "electron:make:windows": "npm run electron:compile && next build && npm run electron:prepare:windows && electron-forge make --targets=@electron-forge/maker-zip"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.49",

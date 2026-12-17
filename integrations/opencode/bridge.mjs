@@ -1,8 +1,13 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { homedir, tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { existsSync } from 'node:fs';
 
-const model = 'opencode-go/deepseek-v4.1-flash';
+const model = process.env.BASCASO_OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash';
+const defaultBinary = join(homedir(), '.opencode', 'bin', process.platform === 'win32' ? 'opencode.exe' : 'opencode');
+const executable = process.env.BASCASO_OPENCODE_PATH || (existsSync(defaultBinary) ? defaultBinary : 'opencode');
 const server = http.createServer((req, res) => {
   const send = (status, data) => { res.writeHead(status, {'Content-Type':'application/json'}); res.end(JSON.stringify(data)); };
   if (req.url === '/api/v1/models/load') return send(200, {status:'loaded'});
@@ -16,7 +21,7 @@ const server = http.createServer((req, res) => {
     const schema = input.response_format?.json_schema?.schema;
     const prompt = input.messages.map(m => `${m.role}: ${typeof m.content === 'string' ? m.content : JSON.stringify(m.content)}`).join('\n\n') + (schema ? `\n\nReturn only JSON matching this schema: ${JSON.stringify(schema)}` : '');
     const env = {...process.env, OPENCODE_CONFIG_CONTENT: JSON.stringify({permission:{'*':'deny'}, autoupdate:false})};
-    const proc = spawn('/Users/felipeoliveira/.opencode/bin/opencode', ['run','--standalone','--model',model,'--format','json'], {env, cwd:'/tmp'});
+    const proc = spawn(executable, ['run','--standalone','--model',model,'--format','json'], {env, cwd:tmpdir()});
     proc.stdin.end(prompt);
     let out='', err=''; const timeout=setTimeout(()=>proc.kill(),180000);
     proc.stdout.on('data', d=>out+=d); proc.stderr.on('data',d=>err+=d);

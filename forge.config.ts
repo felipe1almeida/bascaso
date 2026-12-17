@@ -72,7 +72,7 @@ const config: ForgeConfig = {
     buildVersion: BUILD_NUMBER,
     icon: "public/icon",
     asar: false,
-    extraResource: ["native/afm-server/.build/release/afm-server"],
+    extraResource: process.platform === "darwin" ? ["native/afm-server/.build/release/afm-server"] : [],
     // entitlements.plist was in the repo but never wired up: the JIT and
     // unsigned-executable-memory entitlements it grants are what keep Chromium's
     // renderer from being killed under the hardened runtime, which notarisation

@@ -1,3 +1,9 @@
 # Local OpenCode bridge
 
 Runs an OpenAI-compatible localhost bridge for Bascaso using the locally authenticated OpenCode CLI and OpenCode Go. It binds to 127.0.0.1:18765 and currently uses `opencode-go/deepseek-v4.1-flash`. Configure Bascaso's local server to `http://127.0.0.1:18765/v1` with that model ID and route the desired tasks to Local. The script's OpenCode binary path is specific to this Mac. The bridge denies OpenCode tool permissions and runs each request in a standalone session; it sends prompts through stdin. Requests are processed by the selected remote provider and count against its limits. The endpoint has no authentication and is accessible to local processes. Structured output is requested via prompt and is not guaranteed. Streaming and multimodal requests are unsupported.
+
+## Windows
+
+Install Node.js and OpenCode, then sign in to OpenCode Go with `opencode` and `/connect`. Run `start-windows.cmd` (or `node bridge.mjs`) and keep it open while using Bascaso. The bridge looks for `%USERPROFILE%\.opencode\bin\opencode.exe` and then `opencode` on PATH. If installed elsewhere, set `BASCASO_OPENCODE_PATH` to the full executable path before starting it. Set `BASCASO_OPENCODE_MODEL` to change the model. Select the corresponding model ID and local server URL above in Bascaso AI settings. The bridge must be started separately; it is not bundled into the Windows app or automatically started at login.
+
+Windows package builds run on Windows with Node 24, Visual Studio C++ build tools and `npm ci`, followed by `npm run electron:make:windows`. The output is an unsigned ZIP; the Windows GitHub Actions workflow uploads it as an artifact. Apple Foundation Models are macOS-only. Windows packaging and OpenCode integration require validation on an actual Windows machine before relying on them.

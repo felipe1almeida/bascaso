@@ -19,6 +19,7 @@ export function afmBinaryPath(): string {
 }
 
 export function checkAfmAvailability(): { available: boolean; reason?: string } {
+  if (process.platform !== "darwin") return { available: false, reason: "unsupported_platform" };
   try {
     const result = spawnSync(afmBinaryPath(), ["--check"], { encoding: "utf8" });
     if (result.error || result.status !== 0 || !result.stdout) {
